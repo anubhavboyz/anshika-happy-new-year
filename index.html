@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .intro {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .game-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .game-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .progress-step {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .progress-step.completed {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .progress-step.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            transition: transform 0.3s;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            border: 3px solid #667eea;
+        }
+
+        .memory-card.matched {
+            background: #4CAF50;
+            cursor: default;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            background: #e0e0e0;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .quiz-option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: #667eea;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+
+        .puzzle-piece.empty {
+            background: transparent;
+            border: 2px dashed #667eea;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            margin-top: 20px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.8;
+        }
+
+        .message-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <div class="progress">
+            <div class="progress-step active" id="step1">1</div>
+            <div class="progress-step" id="step2">2</div>
+            <div class="progress-step" id="step3">3</div>
+            <div class="progress-step" id="step4">4</div>
+        </div>
+
+        <div class="game-section active" id="intro">
+            <h1>🎆 Happy New Year 2026! 🎆</h1>
+            <div class="intro">
+                <p><strong>Meri pyari Bhuini 💕</strong></p>
+                <p>Tmhre liye ek special New Year wish hai, lekin usko padhne ke liye tumhe 3 games complete karni hongi! 🎮</p>
+                <p>Kya tum ready ho? 😊</p>
+            </div>
+            <button onclick="startGame()">Haan, Shuru Karo! 🚀</button>
+        </div>
+
+        <div class="game-section" id="game1">
+            <h1>🎮 Game 1: Memory Match</h1>
+            <p>Humari yaadein match karo! Saare cards ko match karo 💕</p>
+            <div class="memory-game" id="memoryGame"></div>
+            <button id="nextBtn1" onclick="goToGame2()" disabled>Next Game ➡️</button>
+        </div>
+
+        <div class="game-section" id="game2">
+            <h1>❓ Game 2: Love Quiz</h1>
+            <p>Kya tum sahi answer de sakti ho? 💖</p>
+            <div id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+        </div>
+
+        <div class="game-section" id="game3">
+            <h1>🧩 Game 3: Simple Puzzle</h1>
+            <p>Empty space ke paas wale number ko click karo! Numbers ko 1 se 8 order mein arrange karo 🔢</p>
+            <p style="color: #667eea; font-weight: bold; margin: 10px 0;">Hint: Empty box ke bagal wale numbers ko click karke move karo!</p>
+            <div class="puzzle-grid" id="puzzleGrid"></div>
+            <button onclick="resetPuzzle()" style="background: #ff6b6b; margin-top: 10px;">🔄 Reset Puzzle</button>
+            <button id="nextBtn3" onclick="showMessage()" disabled>Wish Dekho! 💝</button>
+        </div>
+
+        <div class="game-section" id="finalMessage">
+            <h1>🎉 Tumhara Special New Year Wish! 🎉</h1>
+            <div class="message-box">
+                <h2>MY LUBH, I AM REALLY VERY HAPPY TO HAVE UH ON MY LYFF ✨💕</h2>
+                <p>Meri pyari <strong>bhuini</strong>, meri <strong>chamain</strong>, meri <strong>milli billi</strong> <span class="emoji">🥹</span></p>
+                
+                <p>Humlog 2024 me mile the aaj 2026 aagya! Literally hum keh nhi skte kitna hum khush hh tmko har saal sbse phle wish krna. Tm mere liye sbkuch ho, sbse jruri ho, sbse important ho <span class="emoji">❤️</span></p>
+                
+                <p><strong>YAAD HAI MERI CHASMILLI BILII, 15 AUGUST 2024?</strong> <span class="emoji">🛣️💫</span> Jbb humlog road pe mile the? Woh din, woh pal, woh feeling - sbb kuch perfect tha! <span class="emoji">✨</span></p>
+                
+                <p>Tmko pta hh ek chz? Tm bhgwn ka diya hua sbse best gift ho mere liye <span class="emoji">🎁🎀</span> Tm mera duniya hi badal gyi, mere liye toh abb tm hi duniya ho <span class="emoji">🌍</span></p>
+                
+                <p>Pichle saal mere se bht glti hua hh, sb ke liye dil se sorry <span class="emoji">🙏</span> Plz pichle saal ka jo khrb memories h usko piche chro or acha memories ko carry krna hh!</p>
+                
+                <p><strong>Iss saal ka promise:</strong> No block unblock, no jyda ladai jhada, or saara couple goals pura krna hh <span class="emoji">🥹🫶🏻</span></p>
+                
+                <p>Humko tmse shadi krna, tmhre saath alag duniya basana - do bacha, hum tm ppa mmy or ek pet <span class="emoji">👨‍👩‍👧‍👦</span> Ek complete cute sa family, bada sa balcony garden, dher saara ped paudha <span class="emoji">🏡🌿</span></p>
+                
+                <p>Tmhre bina hum ek min v soch nahi skte! 2024 mere liye one of the luckiest year hh kyuki uss saal tm mere duniya me aayi or fir meri hi duniya ban gyi <span class="emoji">🌟</span></p>
+                
+                <p><strong>Pyar sirf kehne se nhi nibhane se hota hh</strong> - ye saal humne seekha hai! Tm mera lyf ka woh chapter hh jo humko 7 janm pdhna hh <span class="emoji">📖</span></p>
+                
+                <p>Humlg dono saath bade honge, saath seekhnge, ek dusre ko jaanenge, saath me apna lyf end krnge. Chahe kitna v saal mahina change hoye, hum tmhre liye jaisa tm chahti hh waisa hi rhnge!</p>
+                
+                <p><strong>TM MERE LIYE MERI ZINDAGI HO, MERI DUNIYA HO, MERI SABKUCH HO.</strong> Chahe duniya kuch bhi kahe, bas ek cheez pakka hai - tum mere dil me ho, mera saans me ho, meri har dhadkan me ho <span class="emoji">💓</span></p>
+                
+                <p><strong>JANAM JANAM KA SAATH NIBHANA HAI</strong> - isse pehle bhi tmko chahe the or iss janam me v chahenge or agle sab janmo me bhi sirf tmko hi chahenge <span class="emoji">🌟✨</span></p>
+                
+                <p style="text-align: center; margin-top: 30px;"><strong>Meowwwwww sinhaaaaaaaaaaaaaaaa...!! <span class="emoji">🐱😂</span></strong></p>
+                
+                <p style="text-align: center;"><strong>I LUBH UH SO MUCH MERI BHUINI</strong> <span class="emoji">💖</span></p>
+                
+                <p style="text-align: center; font-size: 1.2em; margin-top: 20px;"><strong>YOUR ALWAYSSSS,<br>Anubhavvv (fulluu) <span class="emoji">😼💕</span></strong></p>
+                
+                <p style="text-align: center; font-size: 1.3em; margin-top: 30px;"><strong>HAPPY NEWWWWWWWWWW YEAARRRRRRR MERI CHAMAIN, MERI MILLI BILLI, MERI BHUINI! <span class="emoji">🎉🎊🥳✨💖🎆🎇</span></strong></p>
+                
+                <p style="text-align: center; font-size: 1.2em;"><strong>I LUBH UH FOREVER AND ALWAYS <span class="emoji">💍💖</span></strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let quizAnswered = false;
+        let puzzleBoard = [];
+
+        const emojis = ['💕', '🥹', '😊', '💖', '✨', '🎉', '🫶🏻', '❤️'];
+        const shuffledEmojis = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+
+        function startGame() {
+            document.getElementById('intro').classList.remove('active');
+            document.getElementById('game1').classList.add('active');
+            document.getElementById('step1').classList.add('completed');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('step1').classList.remove('active');
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            const gameDiv = document.getElementById('memoryGame');
+            gameDiv.innerHTML = '';
+            memoryCards = [];
+            
+            shuffledEmojis.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.onclick = () => flipCard(card);
+                gameDiv.appendChild(card);
+                memoryCards.push(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+                card.classList.add('flipped');
+                card.textContent = card.dataset.emoji;
+                flippedCards.push(card);
+
+                if (flippedCards.length === 2) {
+                    setTimeout(checkMatch, 600);
+                }
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                if (matchedPairs === 8) {
+                    document.getElementById('nextBtn1').disabled = false;
+                    createHearts();
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '';
+                card2.textContent = '';
+            }
+            
+            flippedCards = [];
+        }
+
+        function goToGame2() {
+            document.getElementById('game1').classList.remove('active');
+            document.getElementById('game2').classList.add('active');
+            document.getElementById('step2').classList.add('completed');
+            document.getElementById('step3').classList.add('active');
+            document.getElementById('step2').classList.remove('active');
+            initQuiz();
+        }
+
+        function initQuiz() {
+            const question = "Hum dono pehli baar kab baat kiye the? 💕";
+            const options = [
+                { text: "13 June 2024", correct: true },
+                { text: "15 August 2024", correct: false },
+                { text: "14 February 2024", correct: false },
+                { text: "1 January 2024", correct: false }
+            ];
+
+            document.getElementById('quizQuestion').innerHTML = `<h2>${question}</h2>`;
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+
+            options.forEach(option => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'quiz-option';
+                optionEl.textContent = option.text;
+                optionEl.onclick = () => selectAnswer(optionEl, option.correct);
+                optionsDiv.appendChild(optionEl);
+            });
+        }
+
+        function selectAnswer(element, isCorrect) {
+            if (quizAnswered) return;
+            
+            quizAnswered = true;
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                createHearts();
+                setTimeout(() => {
+                    document.getElementById('game2').classList.remove('active');
+                    document.getElementById('game3').classList.add('active');
+                    document.getElementById('step3').classList.add('completed');
+                    document.getElementById('step4').classList.add('active');
+                    document.getElementById('step3').classList.remove('active');
+                    initPuzzle();
+                }, 1500);
+            } else {
+                element.classList.add('wrong');
+                setTimeout(() => {
+                    element.classList.remove('wrong');
+                    quizAnswered = false;
+                }, 1000);
+            }
+        }
+
+        function initPuzzle() {
+            // Easy starting position - only 2-3 moves needed
+            puzzleBoard = [1, 2, 3, 4, 5, 6, 7, 0, 8];
+            renderPuzzle();
+        }
+
+        function resetPuzzle() {
+            initPuzzle();
+        }
+
+        function renderPuzzle() {
+            const gridDiv = document.getElementById('puzzleGrid');
+            gridDiv.innerHTML = '';
+            
+            puzzleBoard.forEach((num, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                if (num === 0) {
+                    piece.classList.add('empty');
+                } else {
+                    piece.textContent = num;
+                    piece.onclick = () => movePiece(index);
+                }
+                gridDiv.appendChild(piece);
+            });
+        }
+
+        function movePiece(index) {
+            const emptyIndex = puzzleBoard.indexOf(0);
+            const validMoves = [
+                emptyIndex - 3,
+                emptyIndex + 3,
+                emptyIndex % 3 !== 0 ? emptyIndex - 1 : -1,
+                emptyIndex % 3 !== 2 ? emptyIndex + 1 : -1
+            ];
+
+            if (validMoves.includes(index)) {
+                [puzzleBoard[index], puzzleBoard[emptyIndex]] = [puzzleBoard[emptyIndex], puzzleBoard[index]];
+                renderPuzzle();
+                checkPuzzleComplete();
+            }
+        }
+
+        function checkPuzzleComplete() {
+            const isSolved = puzzleBoard.every((num, index) => {
+                if (index === 8) return num === 0;
+                return num === index + 1;
+            });
+            
+            if (isSolved) {
+                document.getElementById('nextBtn3').disabled = false;
+                document.getElementById('nextBtn3').style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                createHearts();
+            }
+        }
+
+        function showMessage() {
+            document.getElementById('game3').classList.remove('active');
+            document.getElementById('finalMessage').classList.add('active');
+            document.getElementById('step4').classList.add('completed');
+            document.getElementById('step4').classList.remove('active');
+            createHearts();
+            
+            setInterval(createHearts, 3000);
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['💕', '❤️', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
